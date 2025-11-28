@@ -1,0 +1,558 @@
+/* 全局样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+  min-height: 100vh;
+}
+
+.app-container {
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+/* 左侧表单面板 */
+.form-panel {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  width: 320px;
+  flex-shrink: 0;
+  overflow: hidden;
+  position: sticky;
+  top: 20px;
+}
+
+.form-header {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  color: #ffffff;
+  padding: 32px;
+  text-align: center;
+}
+
+.form-header h1 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.form-header p {
+  font-size: 14px;
+  opacity: 0.85;
+  line-height: 1.5;
+}
+
+.form-content {
+  padding: 32px;
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #e1e5e9;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #2c3e50;
+  box-shadow: 0 0 0 3px rgba(44, 62, 80, 0.1);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.generate-btn {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.generate-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(44, 62, 80, 0.3);
+}
+
+/* 右侧预览面板 */
+.preview-panel {
+  flex: 1;
+  overflow-x: auto;
+}
+
+.export-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.export-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(39, 174, 96, 0.3);
+}
+
+/* 证书包装器 */
+.certificate-wrapper {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* 证书主体样式 - 横向 A4 */
+.certificate {
+  width: 297mm;
+  height: 210mm;
+  margin: 0 auto;
+  background: #fffef8;
+  padding: 6mm;
+  position: relative;
+}
+
+/* 金色双线边框 */
+.certificate-border {
+  height: 100%;
+  position: relative;
+  padding: 10mm;
+  background: #fffef8;
+}
+
+/* 外层粗边框 */
+.certificate-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 4px solid #b8860b;
+}
+
+/* 内层细线边框 */
+.certificate-border::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid #d4a84b;
+}
+
+/* 四角装饰 */
+.corner {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  z-index: 10;
+}
+
+.corner::before,
+.corner::after {
+  content: '';
+  position: absolute;
+  background: #8B7355;
+}
+
+.corner-tl {
+  top: 6mm;
+  left: 6mm;
+}
+.corner-tl::before {
+  width: 30px;
+  height: 3px;
+  top: 0;
+  left: 0;
+}
+.corner-tl::after {
+  width: 3px;
+  height: 30px;
+  top: 0;
+  left: 0;
+}
+
+.corner-tr {
+  top: 6mm;
+  right: 6mm;
+}
+.corner-tr::before {
+  width: 30px;
+  height: 3px;
+  top: 0;
+  right: 0;
+}
+.corner-tr::after {
+  width: 3px;
+  height: 30px;
+  top: 0;
+  right: 0;
+}
+
+.corner-bl {
+  bottom: 6mm;
+  left: 6mm;
+}
+.corner-bl::before {
+  width: 30px;
+  height: 3px;
+  bottom: 0;
+  left: 0;
+}
+.corner-bl::after {
+  width: 3px;
+  height: 30px;
+  bottom: 0;
+  left: 0;
+}
+
+.corner-br {
+  bottom: 6mm;
+  right: 6mm;
+}
+.corner-br::before {
+  width: 30px;
+  height: 3px;
+  bottom: 0;
+  right: 0;
+}
+.corner-br::after {
+  width: 3px;
+  height: 30px;
+  bottom: 0;
+  right: 0;
+}
+
+.certificate-inner {
+  background: linear-gradient(180deg, #fffef8 0%, #faf8f0 100%);
+  height: 100%;
+  padding: 8mm 25mm;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #d4c4a8;
+  overflow: hidden;
+}
+
+/* 顶部和底部装饰 */
+.ornament-top,
+.ornament-bottom {
+  text-align: center;
+  margin: 0 auto;
+  width: 200px;
+}
+
+.ornament-top {
+  margin-bottom: 8mm;
+}
+
+.ornament-bottom {
+  margin-top: 2mm;
+}
+
+.ornament-svg {
+  width: 100%;
+  height: 30px;
+}
+
+/* 证书头部 */
+.certificate-header {
+  text-align: center;
+  margin-bottom: 6mm;
+}
+
+.certificate-header h1 {
+  font-family: 'Times New Roman', 'Georgia', serif;
+  font-size: 48px;
+  font-weight: 400;
+  letter-spacing: 16px;
+  color: #3d3225;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 0 rgba(139, 115, 85, 0.2);
+}
+
+.certificate-header h2 {
+  font-family: 'Times New Roman', 'Georgia', serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #5c4a32;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* 分隔线装饰 */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4mm 0 12mm;
+  gap: 12px;
+}
+
+.divider-line {
+  width: 80px;
+  height: 1px;
+  background: #8B7355;
+}
+
+.divider-ornament {
+  font-size: 12px;
+  color: #8B7355;
+}
+
+/* 证书主体内容 */
+.certificate-body {
+  text-align: center;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+
+.intro-text {
+  font-family: 'Times New Roman', 'Georgia', serif;
+  font-size: 15px;
+  color: #5c4a32;
+  font-style: italic;
+  margin-bottom: 4mm;
+}
+
+/* 公司名称突出显示 */
+.company-display {
+  margin: 4mm 0;
+  padding: 4mm 0;
+}
+
+.company-name {
+  font-family: 'Times New Roman', 'Georgia', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #2c2418;
+  letter-spacing: 1px;
+  display: block;
+  border-bottom: 2px solid #c4a87c;
+  padding-bottom: 4mm;
+  margin: 0 auto;
+  white-space: nowrap;
+}
+
+.address-text {
+  font-size: 13px;
+  color: #5c4a32;
+  line-height: 1.5;
+  margin: 3mm auto;
+  max-width: 500px;
+  white-space: pre-line;
+}
+
+.registration-text {
+  font-size: 13px;
+  color: #5c4a32;
+  line-height: 1.5;
+  margin: 4mm auto;
+  max-width: 500px;
+}
+
+/* EORI 编号展示 */
+.eori-display {
+  background: linear-gradient(135deg, #f8f5ed 0%, #f0ebe0 100%);
+  border: 2px solid #c4a87c;
+  border-radius: 4px;
+  padding: 10px 40px;
+  display: inline-block;
+  margin: 4mm auto;
+  position: relative;
+}
+
+.eori-display::before,
+.eori-display::after {
+  content: '❧';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #c4a87c;
+  font-size: 16px;
+}
+
+.eori-display::before {
+  left: 12px;
+}
+
+.eori-display::after {
+  right: 12px;
+  transform: translateY(-50%) scaleX(-1);
+}
+
+.eori-label {
+  display: block;
+  font-size: 10px;
+  color: #8B7355;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+
+.eori-number {
+  font-family: 'Courier New', 'Consolas', monospace;
+  font-size: 24px;
+  font-weight: 700;
+  color: #2c2418;
+  letter-spacing: 4px;
+}
+
+/* 证书底部 */
+.certificate-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin: 4mm 0 2mm;
+  padding: 0 10mm;
+}
+
+.date-section,
+.signature-section {
+  text-align: center;
+  min-width: 140px;
+}
+
+.date-label,
+.signature-label {
+  font-size: 10px;
+  color: #8B7355;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.date-value {
+  font-family: 'Times New Roman', 'Georgia', serif;
+  font-size: 13px;
+  color: #3d3225;
+  margin-top: 4px;
+}
+
+/* 授权人信息 */
+.auth-name {
+  font-family: 'Times New Roman', 'Georgia', serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2c2418;
+  margin-bottom: 2px;
+}
+
+.auth-dept {
+  font-family: 'Times New Roman', 'Georgia', serif;
+  font-size: 12px;
+  color: #5c4a32;
+  margin-bottom: 6px;
+}
+
+/* 底部横线 */
+.footer-line {
+  width: 160px;
+  height: 1px;
+  background: #5c4a32;
+  margin: 0 auto 6px;
+}
+
+/* 底部备注 */
+.certificate-note {
+  background: rgba(139, 115, 85, 0.08);
+  border: 1px solid #d4c4a8;
+  border-radius: 3px;
+  padding: 6px 12px;
+  text-align: center;
+  margin-top: 2mm;
+}
+
+.certificate-note p {
+  font-size: 9px;
+  color: #5c4a32;
+  line-height: 1.5;
+}
+
+.certificate-note strong {
+  color: #3d3225;
+}
+
+.verify-url {
+  display: inline;
+  color: #2a6496;
+  font-size: 9px;
+}
+
+/* 响应式调整 */
+@media (max-width: 1100px) {
+  .certificate {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 297 / 210;
+    padding: 4mm;
+  }
+  
+  .certificate-header h1 {
+    font-size: 32px;
+    letter-spacing: 8px;
+  }
+  
+  .certificate-header h2 {
+    font-size: 12px;
+  }
+  
+  .company-name {
+    font-size: 24px;
+  }
+  
+  .eori-number {
+    font-size: 18px;
+  }
+  
+  .certificate-footer {
+    padding: 0 10mm;
+  }
+}
+
+@media print {
+  .preview-actions {
+    display: none;
+  }
+  
+  .certificate-wrapper {
+    box-shadow: none;
+  }
+}
